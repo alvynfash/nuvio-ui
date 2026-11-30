@@ -22,7 +22,11 @@ class GalleryApp extends HookWidget {
     return MaterialApp(
       title: 'nuvio_ui gallery',
       debugShowCheckedModeBanner: false,
-      theme: NuvioThemeData.build(settings.palette, amoled: settings.amoled),
+      theme: NuvioThemeData.build(
+        settings.palette,
+        amoled: settings.amoled,
+        brightness: settings.light ? Brightness.light : Brightness.dark,
+      ),
       home: GalleryShell(initialPage: initialPage),
     );
   }

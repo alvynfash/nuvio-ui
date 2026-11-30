@@ -1,6 +1,6 @@
 name: nuvio_ui
-description: Dark, cinematic Flutter design system and UI kit with design tokens, 12 accent color palettes, a Material 3 theme and 30+ widgets for media and streaming apps.
-version: 0.3.0
+description: Cinematic Flutter design system and UI kit with design tokens, 12 accent color palettes, dark and light Material 3 themes and 30+ widgets for media and streaming apps.
+version: 0.3.1
 homepage: https://github.com/alvynfash/nuvio-ui
 repository: https://github.com/alvynfash/nuvio-ui
 issue_tracker: https://github.com/alvynfash/nuvio-ui/issues
@@ -25,6 +25,8 @@ screenshots:
     path: doc/screenshots/09-feedback.jpg
   - description: 'Type ramp in the bundled JetBrains Sans.'
     path: doc/screenshots/10-typography.jpg
+  - description: 'Light mode: the settings building blocks under Brightness.light.'
+    path: doc/screenshots/11-light-mode.jpg
 topics:
   - design-system
   - ui

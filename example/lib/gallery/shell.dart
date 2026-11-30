@@ -163,6 +163,8 @@ class GalleryShell extends HookWidget {
         ),
         actions: const [
           _PalettePicker(),
+          _LightToggle(),
+          SizedBox(width: NuvioSpace.s12),
           _AmoledToggle(),
           SizedBox(width: NuvioSpace.s16),
         ],
@@ -301,6 +303,25 @@ class _AmoledToggle extends HookWidget {
           const Text('AMOLED'),
           const SizedBox(width: NuvioSpace.s6),
           Switch(value: settings.amoled, onChanged: setAmoled),
+        ],
+      ),
+    );
+  }
+}
+
+class _LightToggle extends HookWidget {
+  const _LightToggle();
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = useValueListenable(gallerySettings);
+    return Tooltip(
+      message: 'Light mode',
+      child: Row(
+        children: [
+          const Text('Light'),
+          const SizedBox(width: NuvioSpace.s6),
+          Switch(value: settings.light, onChanged: setLight),
         ],
       ),
     );

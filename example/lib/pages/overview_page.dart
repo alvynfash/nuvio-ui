@@ -16,7 +16,7 @@ class OverviewPage extends StatelessWidget {
           'A dark, cinematic design system modelled on the Nuvio desktop app. '
           'It has tokens, 12 accent palettes, a full Material 3 theme and a set of '
           'components, with no dependencies beyond Flutter. Change the palette '
-          'and AMOLED mode in the top bar; every page updates live.',
+          'light mode and AMOLED mode in the top bar; every page updates live.',
       children: [
         Container(
           height: 220,
@@ -81,6 +81,7 @@ MaterialApp(
   theme: NuvioThemeData.build(
     NuvioPalette.arcticBlue, // or any of NuvioPalette.all
     amoled: false,           // pure-black backgrounds
+    brightness: Brightness.dark, // or Brightness.light
     // fontFamily defaults to the bundled JetBrains Sans
   ),
 );

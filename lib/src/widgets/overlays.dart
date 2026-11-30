@@ -64,7 +64,7 @@ class NuvioDialogButton extends StatelessWidget {
         c.textPrimary.withValues(alpha: NuvioOpacity.hover),
         c.textPrimary,
       ),
-      NuvioDialogButtonStyle.destructive => (c.danger, c.textPrimary),
+      NuvioDialogButtonStyle.destructive => (c.danger, c.onDanger),
     };
     return FilledButton(
       onPressed: onPressed,

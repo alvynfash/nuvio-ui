@@ -19,6 +19,9 @@ class NuvioPalette {
     this.background = const Color(0xFF0D0D0D),
     this.backgroundElevated = const Color(0xFF1A1A1A),
     this.backgroundCard = const Color(0xFF242424),
+    this.lightBackground = const Color(0xFFF2F3F5),
+    this.lightBackgroundElevated = const Color(0xFFF9FAFB),
+    this.lightBackgroundCard = _white,
   }) : _accentGradient = accentGradient;
 
   /// Display name, e.g. "Arctic Blue".
@@ -51,15 +54,23 @@ class NuvioPalette {
   /// Cards and inputs.
   final Color backgroundCard;
 
+  /// Page background in light mode.
+  final Color lightBackground;
+
+  /// Elevated surfaces in light mode.
+  final Color lightBackgroundElevated;
+
+  /// Cards and inputs in light mode.
+  final Color lightBackgroundCard;
+
   /// Solid themes default to a single-stop "gradient" of the accent.
   List<Color> get accentGradient => _accentGradient ?? [secondary];
 
   /// The accent as a [LinearGradient] (solid palettes give a flat gradient).
   LinearGradient get accentBrush => LinearGradient(
-    colors:
-        accentGradient.length == 1
-            ? [accentGradient.first, accentGradient.first]
-            : accentGradient,
+    colors: accentGradient.length == 1
+        ? [accentGradient.first, accentGradient.first]
+        : accentGradient,
   );
 
   /// The gold palette.

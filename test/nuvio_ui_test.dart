@@ -15,6 +15,30 @@ void main() {
     }
   });
 
+  test('light mode gives light surfaces, dark text and ignores amoled', () {
+    for (final p in NuvioPalette.all) {
+      final theme = NuvioThemeData.build(
+        p,
+        amoled: true,
+        brightness: Brightness.light,
+      );
+      final c = theme.extension<NuvioColors>()!;
+      expect(theme.brightness, Brightness.light);
+      expect(c.isLight, isTrue);
+      expect(c.background, p.lightBackground);
+      expect(c.surfaceCard, p.lightBackgroundCard);
+      expect(c.textPrimary.computeLuminance(), lessThan(0.1));
+      // Every accent, including the White palette's, must show on the page.
+      expect(
+        (c.accent.computeLuminance() - c.background.computeLuminance()).abs(),
+        greaterThan(0.2),
+        reason: p.name,
+      );
+      expect(theme.colorScheme.primary, c.accent);
+    }
+    expect(NuvioColors(NuvioPalette.gold).isLight, isFalse);
+  });
+
   test('desktop UI scale clamps to 1.0..1.18', () {
     expect(NuvioThemeData.desktopUiScale(const Size(800, 600)), 1.0);
     expect(

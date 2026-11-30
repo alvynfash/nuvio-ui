@@ -147,8 +147,8 @@ class HomePage extends StatelessWidget {
 ## Gallery
 
 `lib/main.dart` is a widget-book-style gallery with a page for every token and
-component, live controls, copyable code snippets, and a palette and AMOLED
-switcher:
+component, live controls, copyable code snippets, and a palette, light-mode and
+AMOLED switcher:
 
 ```sh
 flutter run            # any device: macOS, iOS/Android simulator, Chrome…

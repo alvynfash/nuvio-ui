@@ -157,7 +157,7 @@ class CodeBlock extends StatelessWidget {
         0,
       ),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.35),
+        color: Colors.black.withValues(alpha: c.isLight ? 0.06 : 0.35),
         borderRadius: NuvioRadius.all(NuvioRadius.md),
       ),
       child: Stack(

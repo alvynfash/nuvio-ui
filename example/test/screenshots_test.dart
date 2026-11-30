@@ -19,28 +19,40 @@ import 'package:nuvio_ui_example/main.dart';
 const _enabled = bool.fromEnvironment('SCREENSHOTS');
 const _logicalSize = Size(1280, 800);
 const _pixelRatio = 1.25; // 1600 × 1000 output
-final _outDir = Directory('../doc/screenshots');
+
+// Review renders: `--dart-define=SCREENSHOTS_LIGHT=true` draws every shot in
+// light mode; `--dart-define=SCREENSHOTS_OUT=<dir>` writes them elsewhere.
+const _allLight = bool.fromEnvironment('SCREENSHOTS_LIGHT');
+final _outDir = Directory(
+  const String.fromEnvironment(
+    'SCREENSHOTS_OUT',
+    defaultValue: '../doc/screenshots',
+  ),
+);
 
 typedef _Action = Future<void> Function(WidgetTester tester);
 
-final _shots = <(String, String, NuvioPalette, _Action?)>[
-  ('01-stream-picker', 'Stream picker', NuvioPalette.white, null),
-  ('02-overview', 'Overview', NuvioPalette.arcticBlue, null),
-  ('03-palettes', 'Palettes', NuvioPalette.gold, null),
-  ('04-settings', 'Settings', NuvioPalette.jade, null),
-  ('05-chips', 'Chips & pills', NuvioPalette.roseGold, null),
-  ('06-inputs', 'Inputs & selection', NuvioPalette.crimson, null),
+final _shots = <(String, String, NuvioPalette, _Action?, {bool light})>[
+  ('11-light-mode', 'Settings', NuvioPalette.arcticBlue, null, light: true),
+  ('01-stream-picker', 'Stream picker', NuvioPalette.white, null, light: false),
+  ('02-overview', 'Overview', NuvioPalette.arcticBlue, null, light: false),
+  ('03-palettes', 'Palettes', NuvioPalette.gold, null, light: false),
+  ('04-settings', 'Settings', NuvioPalette.jade, null, light: false),
+  ('05-chips', 'Chips & pills', NuvioPalette.roseGold, null, light: false),
+  ('06-inputs', 'Inputs & selection', NuvioPalette.crimson, null, light: false),
   (
     '07-dialog',
     'Overlays',
     NuvioPalette.violet,
     (t) => _tap(t, 'Confirm dialog'),
+    light: false,
   ),
   (
     '08-bottom-sheet',
     'Overlays',
     NuvioPalette.ocean,
     (t) => _tap(t, 'Open sheet'),
+    light: false,
   ),
   (
     '09-feedback',
@@ -51,8 +63,9 @@ final _shots = <(String, String, NuvioPalette, _Action?)>[
       await _tap(t, 'Simulate download');
       await t.pump(const Duration(milliseconds: 1200));
     },
+    light: false,
   ),
-  ('10-typography', 'Typography', NuvioPalette.arcticBlue, null),
+  ('10-typography', 'Typography', NuvioPalette.arcticBlue, null, light: false),
 ];
 
 Future<void> _tap(WidgetTester tester, String text) async {
@@ -95,14 +108,17 @@ void main() {
     _outDir.createSync(recursive: true);
   });
 
-  for (final (file, page, palette, action) in _shots) {
+  for (final (file, page, palette, action, :light) in _shots) {
     testWidgets('screenshot $file', (tester) async {
       tester.view.physicalSize = _logicalSize;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       debugDisableShadows = false;
       try {
-        gallerySettings.value = GallerySettings(palette: palette);
+        gallerySettings.value = GallerySettings(
+          palette: palette,
+          light: light || _allLight,
+        );
         final boundaryKey = GlobalKey();
         await tester.pumpWidget(
           RepaintBoundary(

@@ -8,29 +8,31 @@ import 'tokens.dart';
 import 'typography.dart';
 
 abstract final class NuvioThemeData {
-  /// Dark Material 3 theme with Nuvio's colour scheme, typography and
-  /// component defaults. Nuvio is dark-only, so there is no light variant.
+  /// Material 3 theme with Nuvio's colour scheme, typography and component
+  /// defaults. Dark by default; pass `brightness: Brightness.light` for the
+  /// light variant (which ignores [amoled]).
   ///
   /// [fontFamily] defaults to the bundled JetBrains Sans. Pass the name of a
   /// font your app bundles to override it, or `null` for the platform font.
   static ThemeData build(
     NuvioPalette palette, {
     bool amoled = false,
+    Brightness brightness = Brightness.dark,
     String? fontFamily = NuvioFonts.defaultFamily,
   }) {
-    final c = NuvioColors(palette, amoled: amoled);
+    final c = NuvioColors(palette, amoled: amoled, brightness: brightness);
     final type = NuvioTypeScale(fontFamily: fontFamily);
 
-    final scheme = ColorScheme.dark(
-      primary: palette.secondary,
-      onPrimary: palette.onSecondary,
-      primaryContainer: palette.focusBackground,
-      onPrimaryContainer: _contentColorFor(palette.focusBackground),
-      secondary: palette.secondaryVariant,
-      onSecondary: palette.onSecondaryVariant,
-      surface: palette.backgroundElevated,
+    final scheme = (c.isLight ? ColorScheme.light : ColorScheme.dark)(
+      primary: c.accent,
+      onPrimary: c.onAccent,
+      primaryContainer: c.focusBackground,
+      onPrimaryContainer: _contentColorFor(c.focusBackground),
+      secondary: c.accentStrong,
+      onSecondary: _contentColorFor(c.accentStrong),
+      surface: c.surface,
       onSurface: c.textPrimary,
-      surfaceContainerHighest: palette.backgroundCard,
+      surfaceContainerHighest: c.surfaceCard,
       onSurfaceVariant: c.textMuted,
       error: c.danger,
       onError: c.onDanger,
@@ -52,12 +54,16 @@ abstract final class NuvioThemeData {
         });
     final menuShape = RoundedRectangleBorder(
       borderRadius: NuvioRadius.all(NuvioSpace.s20),
-      side: BorderSide(color: Colors.white.withValues(alpha: 0.10)),
+      side: BorderSide(
+        color: (c.isLight ? Colors.black : Colors.white).withValues(
+          alpha: 0.10,
+        ),
+      ),
     );
 
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: c.background,
       canvasColor: c.background,
@@ -181,7 +187,7 @@ abstract final class NuvioThemeData {
         thumbShape: const RoundSliderThumbShape(
           enabledThumbRadius: NuvioSpace.s10,
         ),
-        trackShape: NuvioGradientSliderTrack(palette.accentBrush),
+        trackShape: NuvioGradientSliderTrack(c.accentGradient),
         valueIndicatorColor: c.surfacePopover,
         valueIndicatorTextStyle: type.labelSm.copyWith(color: c.textPrimary),
       ),
@@ -275,10 +281,9 @@ abstract final class NuvioThemeData {
   static const double desktopFontScale = 1.08;
 }
 
-Color _contentColorFor(Color c) =>
-    c.computeLuminance() > 0.5
-        ? const Color(0xFF111111)
-        : const Color(0xFFF5F7F8);
+Color _contentColorFor(Color c) => c.computeLuminance() > 0.5
+    ? const Color(0xFF111111)
+    : const Color(0xFFF5F7F8);
 
 extension NuvioThemeContext on BuildContext {
   NuvioColors get nuvioColors => Theme.of(this).extension<NuvioColors>()!;
@@ -321,10 +326,9 @@ class NuvioGradientSliderTrack extends SliderTrackShape
         ..color = sliderTheme.inactiveTrackColor ?? const Color(0x4DFFFFFF),
     );
     final ltr = textDirection == TextDirection.ltr;
-    final active =
-        ltr
-            ? Rect.fromLTRB(rect.left, rect.top, thumbCenter.dx, rect.bottom)
-            : Rect.fromLTRB(thumbCenter.dx, rect.top, rect.right, rect.bottom);
+    final active = ltr
+        ? Rect.fromLTRB(rect.left, rect.top, thumbCenter.dx, rect.bottom)
+        : Rect.fromLTRB(thumbCenter.dx, rect.top, rect.right, rect.bottom);
     if (active.width <= 0) return;
     final paint = Paint()..shader = gradient.createShader(rect);
     if (!isEnabled) {

@@ -1,3 +1,22 @@
+## 0.3.1
+
+Light mode (first shipped in 0.2.0, which 0.3.0 rolled back).
+
+- `NuvioThemeData.build` takes `brightness` (default `Brightness.dark`); pass
+  `Brightness.light` for a light Material 3 theme. `amoled` is ignored there.
+- `NuvioColors` takes `brightness` and has `isLight`. Text, border, overlay,
+  status, skeleton, glass and gradient roles now resolve per brightness, so
+  every `Nuvio*` widget follows the theme. Player-control roles stay dark.
+- `NuvioPalette` gains `lightBackground`, `lightBackgroundElevated` and
+  `lightBackgroundCard` (neutral defaults).
+- The White palette uses ink as its accent in light mode, since a near-white
+  accent would vanish on light surfaces.
+- Destructive `NuvioDialogButton` text now uses `onDanger` instead of
+  `textPrimary`.
+- The theme's `ColorScheme` now reads the accent roles from `NuvioColors`;
+  `onSecondary` is derived from the variant's luminance.
+- Gallery: light-mode switch in the top bar.
+
 ## 0.3.0
 
 Replaces 0.2.0, which was published by mistake. The code is the same as
