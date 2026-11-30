@@ -1,3 +1,8 @@
+## 0.3.0
+
+Replaces 0.2.0, which was published by mistake. The code is the same as
+0.1.1; 0.2.0's light mode is not part of this release.
+
 ## 0.1.1
 
 Documentation only; no API changes.

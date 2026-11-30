@@ -1,6 +1,6 @@
 name: nuvio_ui
 description: Dark, cinematic Flutter design system and UI kit with design tokens, 12 accent color palettes, a Material 3 theme and 30+ widgets for media and streaming apps.
-version: 0.1.1
+version: 0.3.0
 homepage: https://github.com/alvynfash/nuvio-ui
 repository: https://github.com/alvynfash/nuvio-ui
 issue_tracker: https://github.com/alvynfash/nuvio-ui/issues
